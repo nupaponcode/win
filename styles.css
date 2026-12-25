@@ -1,0 +1,313 @@
+/* ============================================================
+   Tokens
+   มหาวิทยาลัย = กระดาษขาว / ลูกค้า = หมึกดำ
+   ============================================================ */
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+
+  --serif: "Noto Serif Thai", "Thonburi", serif;
+  --sans: "Anuphan", "Leelawadee UI", "Thonburi", system-ui, sans-serif;
+
+  /* scale: 14 / 17 / 21 / 28 / 42 / 64 / fluid display */
+  --t-sm: 0.875rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.3125rem;
+  --t-lg: 1.75rem;
+  --t-xl: clamp(2rem, 4.5vw, 2.625rem);
+  --t-display: clamp(4.25rem, 15vw, 13.5rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 84rem;
+  /* one shared left/right edge for every full-width band */
+  --edge: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+html[data-mode="uni"] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: #5c5c5c;
+  --rule: #d4d4d4;
+  --surface: #f2f2f2;
+  color-scheme: light;
+}
+
+html[data-mode="client"] {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --muted: #a3a3a3;
+  --rule: #2e2e2e;
+  --surface: #161616;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: var(--t-base);
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -3rem; z-index: 10;
+  padding: 0.5rem 1rem; background: var(--fg); color: var(--bg); text-decoration: none;
+}
+.skip:focus { top: 0.75rem; }
+
+[hidden] { display: none !important; }
+html[data-mode="uni"] [data-show="client"],
+html[data-mode="client"] [data-show="uni"] { display: none !important; }
+
+/* ============================================================
+   Top bar
+   ============================================================ */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 2rem;
+  padding: 0.875rem var(--edge);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.mark {
+  font-family: var(--serif); font-weight: 800; font-size: var(--t-md);
+  text-decoration: none; line-height: 1;
+}
+
+.nav { display: flex; gap: 1.5rem; margin-left: auto; font-size: var(--t-sm); }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--fg); }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  padding: clamp(3rem, 7vw, 6rem) var(--edge) clamp(3rem, 7vw, 5.5rem);
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem); align-items: end;
+}
+
+.hero__name {
+  font-family: var(--serif); font-weight: 900;
+  font-size: var(--t-display);
+  line-height: 1.26; letter-spacing: -0.02em; /* room for Thai marks above and below */
+}
+.hero__name { min-width: 0; }
+.hero__name span { display: block; width: fit-content; white-space: nowrap; }
+.hero__name span + span {
+  /* outline surname: the fill is painted over the stroke so glyph overlaps stay hidden */
+  color: var(--bg);
+  -webkit-text-stroke: max(3px, 0.022em) var(--fg);
+  paint-order: stroke fill;
+  padding-left: 0.35em;
+}
+
+.hero__side { display: grid; gap: 2rem; padding-bottom: 1.25rem; }
+.hero__intro { font-size: var(--t-md); line-height: 1.6; max-width: 30ch; }
+
+.facts { display: grid; border-top: 1px solid var(--fg); }
+.facts div {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.625rem 0; border-bottom: 1px solid var(--rule);
+}
+.facts dt { color: var(--muted); font-size: var(--t-sm); }
+.facts dd { font-weight: 500; text-align: right; }
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.btn {
+  display: inline-flex; align-items: center; min-height: 2.875rem;
+  padding: 0 1.375rem; border: 1px solid var(--fg); border-radius: 999px;
+  background: transparent; cursor: pointer; text-decoration: none;
+  font-size: var(--t-sm); font-weight: 500;
+}
+.btn:hover { background: var(--surface); }
+.btn--solid { background: var(--fg); color: var(--bg); }
+.btn--solid:hover { background: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section {
+  padding: clamp(3.5rem, 8vw, 6rem) var(--edge);
+  border-top: 1px solid var(--rule);
+}
+
+.title {
+  font-family: var(--serif); font-weight: 800;
+  font-size: var(--t-xl); line-height: 1.25; letter-spacing: -0.01em;
+}
+
+.split {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+.split > .title { max-width: 14ch; }
+
+.prose { display: grid; gap: 1.25rem; max-width: 36em; font-size: var(--t-md); line-height: 1.75; }
+
+/* ============================================================
+   Works: each piece in full, screenshot first
+   ============================================================ */
+.works { margin-top: 2.5rem; }
+.work {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.75rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: 1.25rem 0 clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--fg);
+}
+.work:last-child { padding-bottom: 0; }
+.work__head {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem;
+}
+.work__title { font-family: var(--serif); font-weight: 800; font-size: var(--t-xl); line-height: 1.3; }
+.work__type { color: var(--muted); }
+.work__media {
+  width: 100%; height: auto; align-self: start;
+  border: 1px solid var(--rule); background: var(--surface);
+}
+.work__text { display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+.work__summary { font-size: var(--t-md); line-height: 1.65; }
+.work__meta { display: grid; gap: 1rem; }
+.work__meta dt { font-size: var(--t-sm); color: var(--muted); }
+.work__story {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2.5rem;
+}
+.work__story dt { font-weight: 600; margin-bottom: 0.25rem; }
+.work__story dd { max-width: 38em; }
+
+/* ============================================================
+   About, record
+   ============================================================ */
+.skills { display: grid; margin-top: 3rem; border-top: 1px solid var(--fg); }
+.skills div {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem;
+  padding: 0.875rem 0; border-bottom: 1px solid var(--rule);
+}
+.skills dt { color: var(--muted); font-size: var(--t-sm); padding-top: 0.15em; }
+
+.record { border-top: 1px solid var(--fg); }
+.record li {
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.5rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--rule);
+}
+.record__year {
+  font-family: var(--serif); font-weight: 800; font-size: var(--t-md);
+  font-variant-numeric: tabular-nums; line-height: 1.5;
+}
+.record h3 { font-size: var(--t-md); font-weight: 500; line-height: 1.5; }
+.record p { color: var(--muted); margin-top: 0.25rem; }
+
+/* ============================================================
+   Services (client)
+   ============================================================ */
+.prices { border-top: 1px solid var(--fg); }
+.prices li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 2rem;
+  padding: 1.375rem 0; border-bottom: 1px solid var(--rule);
+}
+.prices h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-lg); line-height: 1.3; }
+.prices p { color: var(--muted); margin-top: 0.25rem; max-width: 30em; }
+.prices__meta { display: grid; justify-items: end; color: var(--muted); font-size: var(--t-sm); white-space: nowrap; }
+.prices__price {
+  font-family: var(--serif); font-weight: 800; font-size: var(--t-lg);
+  color: var(--fg); font-variant-numeric: tabular-nums; line-height: 1.3;
+}
+.prices__price small { font-family: var(--sans); font-weight: 400; font-size: var(--t-sm); }
+.note { margin-top: 1.25rem; color: var(--muted); font-size: var(--t-sm); }
+
+
+/* ============================================================
+   Contact: the page inverts one last time
+   ============================================================ */
+.contact {
+  background: var(--fg); color: var(--bg);
+  padding: clamp(4rem, 10vw, 8rem) var(--edge) 2rem;
+}
+#contact-body[hidden] + .contact__foot { margin-top: 0; }
+.contact:has(#contact-body[hidden]) { padding-top: 2rem; }
+.contact__title { font-family: var(--serif); font-weight: 800; font-size: var(--t-xl); line-height: 1.25; }
+.contact__email {
+  display: block; width: fit-content; margin-top: 1rem;
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.75rem, 6.5vw, 5rem); line-height: 1.2;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em;
+  word-break: break-all;
+}
+.contact__email:hover { text-decoration-thickness: 5px; }
+.contact__email:focus-visible, .contact a:focus-visible { outline-color: var(--bg); }
+.contact__list {
+  display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin-top: 3.5rem;
+}
+.contact__list dt { font-size: var(--t-sm); opacity: 0.65; }
+.contact__list dd { font-weight: 500; }
+.contact__line { margin-top: 2rem; background: var(--bg); color: var(--fg); border-color: var(--bg); }
+.contact__line:hover { background: var(--bg); text-decoration: underline; text-underline-offset: 4px; }
+.contact__email[hidden] + .contact__list { margin-top: 1.5rem; }
+.contact__email[hidden] + .contact__list dd { font-family: var(--serif); font-weight: 600; font-size: var(--t-xl); }
+.contact__foot { margin-top: 5rem; font-size: var(--t-sm); opacity: 0.65; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; align-items: start; }
+  .hero__side { padding-bottom: 0; }
+  .hero__intro { max-width: 34ch; }
+  .split { grid-template-columns: 1fr; }
+  .bar { flex-wrap: wrap; gap: 0.625rem 1rem; }
+}
+
+@media (max-width: 640px) {
+  .work { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .nav { gap: 0 1rem; }
+  .prices li { flex-direction: column; gap: 0.5rem; }
+  .prices__meta { justify-items: start; grid-auto-flow: column; gap: 1rem; align-items: baseline; }
+  .skills div { grid-template-columns: 1fr; gap: 0; }
+  .hero__name span + span { padding-left: 0; }
+}
+
+/* ============================================================
+   Print: TCAS-ready PDF of the university view
+   ============================================================ */
+@media print {
+  html, html[data-mode] { --bg: #fff; --fg: #000; --muted: #444; --rule: #bbb; --surface: #eee; }
+  @page { size: A4; margin: 16mm; }
+  body { font-size: 11pt; }
+  .bar, .skip, .hero__actions, .work .btn, .contact__line { display: none !important; }
+  .hero { padding: 10mm 0 12mm; grid-template-columns: 1fr; }
+  .hero__name { font-size: var(--print-name, 54pt) !important; }
+  .section { padding: 10mm 0; }
+  .title, .split > .title { max-width: none; break-inside: avoid; break-after: avoid; }
+  #about, #record, .contact { break-inside: avoid; }
+  .split { display: block; }
+  .split > .title { margin-bottom: 8mm; }
+  .works { margin-top: 5mm; }
+  .work { break-inside: avoid; gap: 5mm; padding: 4mm 0 10mm; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .work__story { grid-template-columns: 1fr 1fr; gap: 4mm 8mm; }
+  .work__media { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .contact { background: none; color: #000; padding: 10mm 0 0; border-top: 1px solid #000; }
+  .contact__email { font-size: 20pt; }
+}

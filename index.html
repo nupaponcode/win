@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th" data-mode="uni">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ณุปภณ รุ่งวิทยา | แฟ้มผลงาน</title>
+  <meta name="description" content="ผลงานเว็บไซต์ แอป และโครงงานของณุปภณ รุ่งวิทยา (วิน)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">ข้ามไปที่ผลงาน</a>
+
+  <header class="bar">
+    <a class="mark" href="#top" data-bind="mark">วิน</a>
+
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="#work">ผลงาน</a>
+      <a href="#about" data-show="uni">เกี่ยวกับฉัน</a>
+      <a href="#record" data-show="uni">กิจกรรมและรางวัล</a>
+      <a href="#services" data-show="client">บริการและราคา</a>
+      <a href="#contact">ติดต่อ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-name">
+      <h1 id="hero-name" class="hero__name">
+        <span data-bind="first">ณุปภณ</span>
+        <span data-bind="last">รุ่งวิทยา</span>
+      </h1>
+
+      <div class="hero__side">
+        <p class="hero__intro" data-bind="intro"></p>
+        <dl class="facts" data-bind="facts"></dl>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#work">ดูผลงาน</a>
+          <button type="button" class="btn" data-show="uni" data-action="print">บันทึกเป็น PDF</button>
+          <a class="btn" href="#contact" data-show="client">ติดต่อรับงาน</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <h2 id="work-title" class="title">ผลงาน</h2>
+      <ol class="works" data-bind="works"></ol>
+    </section>
+
+    <section id="about" class="section" data-show="uni" aria-labelledby="about-title">
+      <div class="split">
+        <h2 id="about-title" class="title" data-bind="about-heading"></h2>
+        <div>
+          <div class="prose" data-bind="about-body"></div>
+          <dl class="skills" data-bind="skills"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="record" class="section" data-show="uni" aria-labelledby="record-title">
+      <div class="split">
+        <h2 id="record-title" class="title">กิจกรรมและรางวัล</h2>
+        <ol class="record" data-bind="record"></ol>
+      </div>
+    </section>
+
+    <section id="services" class="section" data-show="client" aria-labelledby="services-title">
+      <div class="split">
+        <h2 id="services-title" class="title" data-bind="services-title">บริการ</h2>
+        <div>
+          <ul class="prices" data-bind="services"></ul>
+          <p class="note" data-bind="price-note">ราคาเริ่มต้น ปรับตามขอบเขตงานจริง แจ้งราคาสุดท้ายก่อนเริ่มงานทุกครั้ง</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact" class="contact" aria-labelledby="contact-title">
+    <div id="contact-body">
+    <h2 id="contact-title" class="contact__title">
+      <span data-show="uni">ติดต่อผม</span>
+      <span data-show="client">เริ่มงานด้วยกัน</span>
+    </h2>
+    <a class="contact__email" data-bind="email"></a>
+    <dl class="contact__list" data-bind="contact"></dl>
+    <a class="btn contact__line" data-bind="line" target="_blank" rel="noopener">ทักทาง LINE</a>
+    </div>
+    <p class="contact__foot"><span data-bind="latin"></span>, <span data-bind="year"></span></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
